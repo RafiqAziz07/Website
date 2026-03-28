@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+:root {
+  --bg: #f3f7fb;
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-strong: rgba(255, 255, 255, 0.95);
+  --text: #091726;
+  --muted: #5f6f84;
+  --navy: #0a192f;
+  --accent: #00b4d8;
+}
+
+[data-theme="dark"] {
+  --bg: #06111f;
+  --surface: rgba(13, 24, 38, 0.82);
+  --surface-strong: rgba(10, 20, 34, 0.96);
+  --text: #edf4fb;
+  --muted: #93a7c0;
+  --navy: #081523;
+  --accent: #4cd9ff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(0, 180, 216, 0.18), transparent 24%),
+    radial-gradient(circle at top right, rgba(41, 98, 255, 0.12), transparent 20%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  transition: background 220ms ease, color 220ms ease;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.story-card {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.story-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 70px rgba(7, 15, 26, 0.18);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.story-image {
+  transition: transform 320ms ease;
+}
+
+.story-card:hover .story-image {
+  transform: scale(1.04);
+}
+
+.loading-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface);
+  backdrop-filter: blur(24px);
+}
+
+.loading-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.loading-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  animation: shimmer 1.3s infinite;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
